@@ -1,15 +1,13 @@
 import { FileUp, UploadCloud, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-function UploadBox() {
-  const [fileName, setFileName] = useState('')
+function UploadBox({ file, onFileChange }) {
   const [isDragging, setIsDragging] = useState(false)
   const inputRef = useRef(null)
+  const fileName = file?.name || ''
 
-  const setFile = (file) => {
-    if (file) {
-      setFileName(file.name)
-    }
+  const setFile = (selectedFile) => {
+    onFileChange?.(selectedFile)
   }
 
   const handleDrop = (event) => {
@@ -62,7 +60,7 @@ function UploadBox() {
           <button
             aria-label="Remove selected file"
             className="rounded-full p-1 transition hover:bg-blue-100"
-            onClick={() => setFileName('')}
+            onClick={() => setFile(null)}
             type="button"
           >
             <X className="h-4 w-4" />
